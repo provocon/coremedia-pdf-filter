@@ -23,10 +23,10 @@
     <coremedia.project.extension.name>Pdf Filter</coremedia.project.extension.name>
     <coremedia.project.extension.modelVersion>1.0</coremedia.project.extension.modelVersion>
     <testng.version>7.12.0</testng.version>
-    <groovy.version>3.0.13</groovy.version>
-    <rototor.version>0.5</rototor.version>
+    <groovy.version>3.0.25</groovy.version>
+    <rototor.version>0.47</rototor.version>
     <pdfbox.version>2.0.37</pdfbox.version>
-    <openhtmltopdf.version>1.0.10</openhtmltopdf.version>
+    <openhtmltopdf.version>1.2.12</openhtmltopdf.version>
   </properties>
 
   <modules>
@@ -41,12 +41,12 @@
         <version>${annotations.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.openhtmltopdf</groupId>
+        <groupId>io.github.openhtmltopdf</groupId>
         <artifactId>openhtmltopdf-core</artifactId>
         <version>${openhtmltopdf.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.openhtmltopdf</groupId>
+        <groupId>io.github.openhtmltopdf</groupId>
         <artifactId>openhtmltopdf-pdfbox</artifactId>
         <version>${openhtmltopdf.version}</version>
         <exclusions>
@@ -65,22 +65,22 @@
         </exclusions>
       </dependency>
       <dependency>
-        <groupId>com.openhtmltopdf</groupId>
+        <groupId>io.github.openhtmltopdf</groupId>
         <artifactId>openhtmltopdf-java2d</artifactId>
         <version>${openhtmltopdf.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.openhtmltopdf</groupId>
+        <groupId>io.github.openhtmltopdf</groupId>
         <artifactId>openhtmltopdf-rtl-support</artifactId>
         <version>${openhtmltopdf.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.openhtmltopdf</groupId>
+        <groupId>io.github.openhtmltopdf</groupId>
         <artifactId>openhtmltopdf-jsoup-dom-converter</artifactId>
         <version>${openhtmltopdf.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.openhtmltopdf</groupId>
+        <groupId>io.github.openhtmltopdf</groupId>
         <artifactId>openhtmltopdf-slf4j</artifactId>
         <version>${openhtmltopdf.version}</version>
       </dependency>

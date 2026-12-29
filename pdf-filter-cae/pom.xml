@@ -15,8 +15,6 @@
 
   <properties>
     <coremedia.project.extension.for>cae</coremedia.project.extension.for>
-    <compile.source.jdk>1.8</compile.source.jdk>
-    <compile.target.jdk>1.8</compile.target.jdk>
   </properties>
 
   <dependencies>
@@ -41,15 +39,15 @@
       <artifactId>commons-io</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.openhtmltopdf</groupId>
+      <groupId>io.github.openhtmltopdf</groupId>
       <artifactId>openhtmltopdf-core</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.openhtmltopdf</groupId>
+      <groupId>io.github.openhtmltopdf</groupId>
       <artifactId>openhtmltopdf-pdfbox</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.openhtmltopdf</groupId>
+      <groupId>io.github.openhtmltopdf</groupId>
       <artifactId>openhtmltopdf-slf4j</artifactId>
     </dependency>
     <dependency>
@@ -114,7 +112,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.0.0-M5</version>
+          <version>3.5.6</version>
           <configuration>
             <redirectTestOutputToFile>true</redirectTestOutputToFile>
             <systemPropertyVariables>
@@ -126,7 +124,7 @@
             <dependency>
               <groupId>org.apache.maven.surefire</groupId>
               <artifactId>surefire-testng</artifactId>
-              <version>3.0.0-M5</version>
+              <version>3.5.6</version>
             </dependency>
           </dependencies>
         </plugin>
