@@ -4,7 +4,7 @@ Simple extension to introduce a PDF generating servlet filter.
 
 HTML content for URLs following a certain URI pattern is transformed into PDF.
 
-Since transformation might be too slow and CPU consuming for eager 
+Since transformation might be too slow and CPU-consuming for eager
 regeneration, a simple caching mechanism is included.
 
 The libraries, this extension depends on, allow for a relaxed licensing
@@ -22,13 +22,13 @@ Feel invited to use the [issues][issues] section of this repository at
 CoreMedia Blueprints Content Cloud CMCC-13, CMCC-12, CMCC-11, CMCC-10, CMS-9,
 and LiveContext 3 are supported.
 
-This extension can be integrated with blueprints workspaces, at least up to
+This extension can be integrated with blueprint workspaces, at least up to
 platform version 2512. The extension is in daily production use. The latest
 versions are delivered through the branch `master` with older releases using
 separate branches.
 
 When using older platform releases, use the corresponding branch for
-integration notes, since this README.md is version specific. So switch branches
+integration notes, since this README.md is version-specific. So switch branches
 before reading the integration details.
 
 
@@ -36,10 +36,11 @@ before reading the integration details.
 
 The templates used on pages to be transformed may only output HTML, which can
 be handled by the [OpenHTMLtoPDF][openhtmltopdf] converter library, which in
-turn uses Apache PDF Box.
+turn uses Apache PDFBox.
 
 The filter transforms the HTML code, if the requested URI matches a pattern
-given by regular expressions. The default pattern is `\\?view=pdf`.
+given by regular expressions. The default pattern is `\?view=pdf` (denoted as
+`\\?view=pdf` in the properties file).
 
 The pattern can optionally be changed through the container parameter 
 `PDF_FILTER_URI_PATTERN`. (see spring details in the filter class code.)
@@ -60,7 +61,7 @@ filter class code.)
 ## Availability
 
 The home of this extension is the repository at [Codeberg][codeberg] with
-mirrors at [GitHub][github] and [GitLab][gitlab]. When possible, please prefer
+mirrors at [GitLab][gitlab] and [GitHub][github]. When possible, please prefer
 references to [Codeberg][codeberg].
 
 
@@ -79,7 +80,7 @@ with the following command:
 git submodule add https://codeberg.org/provocon/coremedia-pdf-filter.git apps/cae/modules/extensions/pdf-filter
 ```
 
-If you are not on the latest release, checkout the relevant branch:
+If you are not on the latest release, `git checkout` the relevant branch:
 
 ```
 cd apps/cae/modules/extensions/pdf-filter
@@ -90,7 +91,7 @@ git commit -m  "PDF-Filter Extension integrated" apps/cae/modules/extensions/pdf
 
 With this integration method, you will have to issue `git fetch` and
 `git rebase` in case of an update of the extension and commit the new reference
-in the blueprints workspace.
+in the blueprint workspace.
 
 ```
 cd apps/cae/modules/extensions/pdf-filter
@@ -153,10 +154,23 @@ curl -I http://localhost:8080/blueprint/servlet/corporate-de-de
 ```
 
 
+## Design Decisions
+
+If the extension reaches internal resources, they are obtained via hard-coded
+redirects to `http://localhost:8080/blueprint/servlet/resource` which must be
+available, which we expect to be the case within the CAE container.
+
+Currently, the page format A4 is a fixed decision.
+
 ## Operations
 
-From time to time, or through your monitoring, have a look at the `tmp`
-directory of your CAE components - live or in preview.
+From time to time, or through your monitoring, have a look at the configured
+directory for cached storage (which defaults to the CAE user's home directory
+if the configured value is not reachable) of your CAE components - live or in
+preview.
+
+PDF files are also written in this folder if the caching marker for HTML is not
+set within the HTML-code. They are not removed automatically.
 
 
 ## Goals
@@ -174,11 +188,11 @@ next to this README. The components in use, which are not already part of the
 CoreMedia workspace, are
 
 * OpenHTMLtoPDF Licensed under the LGPL 2.1
-* Apache PDF Box Licensed under the Apache 2.0 License
-* Lombok Licensed under the MIT License
+* Apache PDFBox Licensed under the Apache 2.0 License
+* pdfbox-graphics2d Licensed under the Apache 2.0 License
 
 
-[openhtmltopdf]: https://github.com/danfickle/openhtmltopdf
+[openhtmltopdf]: https://github.com/openhtmltopdf/openhtmltopdf
 [issues]: https://codeberg.org/provocon/coremedia-pdf-filter/issues
 [github]: https://github.com/provocon/coremedia-pdf-filter
 [gitlab]: https://gitlab.com/provocon/coremedia-pdf-filter
