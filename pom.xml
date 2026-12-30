@@ -103,6 +103,11 @@
       </dependency>
       <dependency>
         <groupId>org.apache.pdfbox</groupId>
+        <artifactId>pdfbox-io</artifactId>
+        <version>${pdfbox.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.pdfbox</groupId>
         <artifactId>xmpbox</artifactId>
         <version>${pdfbox.version}</version>
       </dependency>

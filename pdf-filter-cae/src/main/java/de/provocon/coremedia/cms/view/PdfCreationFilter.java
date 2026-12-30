@@ -34,7 +34,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.pdfbox.io.MemoryUsageSetting;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -171,7 +170,7 @@ public class PdfCreationFilter implements Filter, InitializingBean {
                         PdfRendererBuilder builder = new PdfRendererBuilder();
                         // TODO: Only A4 for now
                         builder.useDefaultPageSize(210, 297, PdfRendererBuilder.PageSizeUnits.MM);
-                        PDDocument pdd = new PDDocument(MemoryUsageSetting.setupTempFileOnly());
+                        PDDocument pdd = new PDDocument(org.apache.pdfbox.io.IOUtils.createTempFileOnlyStreamCache());
                         builder.usePDDocument(pdd);
                         if (cachedHTML) {
                             builder.withFile(transformedFile);
