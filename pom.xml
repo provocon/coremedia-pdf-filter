@@ -24,8 +24,8 @@
     <coremedia.project.extension.modelVersion>1.0</coremedia.project.extension.modelVersion>
     <testng.version>7.12.0</testng.version>
     <groovy.version>3.0.25</groovy.version>
-    <rototor.version>0.47</rototor.version>
-    <pdfbox.version>2.0.37</pdfbox.version>
+    <rototor.version>3.0.2</rototor.version>
+    <pdfbox.version>3.0.8</pdfbox.version>
     <openhtmltopdf.version>1.2.12</openhtmltopdf.version>
   </properties>
 
